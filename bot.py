@@ -51,21 +51,30 @@ def is_relevant(title):
 
 def send_alert(title, link, teams):
     team_str = ", ".join(teams) if teams else "CFL"
-    requests.post(
-        f"https://ntfy.sh/{NTFY_TOPIC}",
-        data=title.encode("utf-8"),
-        headers={
-            "Title": f"CFL: {team_str}".encode("utf-8"),
-            "Click": link,
-            "Priority": "high",
-            "Tags": "football",
-        },
-        timeout=15,
-    )
+    try:
+        requests.post(
+            f"https://ntfy.sh/{NTFY_TOPIC}",
+            data=title.encode("utf-8"),
+            headers={
+                "Title": f"CFL: {team_str}".encode("utf-8"),
+                "Click": link,
+                "Priority": "high",
+                "Tags": "football",
+            },
+            timeout=15,
+        )
+    except Exception as e:
+        print(f"Alert failed: {e}")
 
 def check_feeds(seen):
     for url in FEEDS:
-        feed = feedparser.parse(url)
+        try:
+            resp = requests.get(url, timeout=15, headers={"User-Agent": "Mozilla/5.0"})
+            feed = feedparser.parse(resp.content)
+        except Exception as e:
+            print(f"Skipping {url}: {e}")
+            continue
+        print(f"{url}: {len(feed.entries)} entries")
         for entry in feed.entries[:10]:
             eid = entry.get("id", entry.link)
             if eid in seen:
