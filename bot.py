@@ -6,7 +6,8 @@ FEEDS = [
     "https://news.google.com/rss/search?q=CFL+injury+OR+benched+OR+coach&hl=en-CA&gl=CA&ceid=CA:en",
 ]
 TEST_MODE = False
-KEYWORDS = ["injur", "bench", "pulled", "out for", "coach", "fired", "hired", "starter", "depth chart", "released", "signed", "suspend"]
+KEYWORDS = ["injur", "bench", "pulled", "out for", "coach", "fired", "hired", "starter", "starting qb", "depth chart", "released", "signed", "suspend", "concussion", "acl", "placed on", "injured list", "practice roster", "retire", "traded", "trade", "benched", "replaced", "ruled out", "questionable", "doubtful"]
+
 
 print("topic length:", len(TOPIC))
 try:
