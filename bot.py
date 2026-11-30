@@ -27,7 +27,7 @@ TEAMS = {
 }
 
 KEYWORDS = [
-    "injur", "benched", "pulled", "sidelined", "questionable",
+    "injur","a", "benched", "pulled", "sidelined", "questionable",
     "doubtful", "out for", "placed on", "depth chart",
     "starter", "starting", "replaced", "demoted", "promoted",
     "coach", "fired", "hired", "resigns", "released", "role",
