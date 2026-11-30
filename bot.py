@@ -5,7 +5,7 @@ FEEDS = [
     "https://3downnation.com/feed/",
     "https://news.google.com/rss/search?q=CFL+injury+OR+benched+OR+coach&hl=en-CA&gl=CA&ceid=CA:en",
 ]
-TEST_MODE = True
+TEST_MODE = False
 KEYWORDS = ["injur", "bench", "pulled", "out for", "coach", "fired", "hired", "starter", "depth chart", "released", "signed", "suspend"]
 
 print("topic length:", len(TOPIC))
